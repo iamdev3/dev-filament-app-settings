@@ -1,6 +1,6 @@
 # devb/filament-app-settings
 
-A reusable Filament v4 plugin that gives any Laravel + Filament project a fully database-driven settings page with dynamic fields, sections, and optional multilanguage support.
+A reusable Filament 5 plugin that gives any Laravel 13 + Filament 5 project a fully database-driven settings page with dynamic fields, sections, and optional multilanguage support.
 
 ---
 
@@ -15,7 +15,7 @@ A reusable Filament v4 plugin that gives any Laravel + Filament project a fully 
 7. [Customising default sections and fields](#customising-default-sections-and-fields)
 8. [Publishing to GitHub and using it in other projects](#publishing-to-github-and-using-it-in-other-projects)
 9. [How this plugin was built — developer notes](#how-this-plugin-was-built--developer-notes)
-10. [Building another Filament v4 plugin — the checklist](#building-another-filament-v4-plugin--the-checklist)
+10. [Building another Filament 5 plugin — the checklist](#building-another-filament-5-plugin--the-checklist)
 
 ---
 
@@ -247,7 +247,7 @@ This section explains the architecture decisions so you can maintain or extend t
 
 ### The anatomy
 
-A Filament v4 plugin is two things working together:
+A Filament 5 plugin is two things working together:
 
 | File | Role |
 |---|---|
@@ -325,7 +325,7 @@ The second file is what the rest of your app reads with `config('app_settings.*'
 
 ---
 
-## Building another Filament v4 plugin — the checklist
+## Building another Filament 5 plugin — the checklist
 
 Follow these steps when starting a new plugin from scratch.
 

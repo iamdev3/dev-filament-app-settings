@@ -11,7 +11,6 @@ use DevB\FilamentAppSettings\Resources\AppSettingResource\Schemas\AppSettingForm
 use DevB\FilamentAppSettings\Resources\AppSettingResource\Tables\AppSettingsTable;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class AppSettingResource extends Resource

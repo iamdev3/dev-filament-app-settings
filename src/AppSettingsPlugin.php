@@ -58,8 +58,7 @@ class AppSettingsPlugin implements Plugin
             FormFieldBuilder::setLocaleResolver($this->localeResolver);
         }
     }
-
-    // ── Fluent configuration ───────────────────────────────────────────────
+    // Fluent configuration
 
     public function navigationGroup(string $group): static
     {
@@ -104,8 +103,7 @@ class AppSettingsPlugin implements Plugin
 
         return $this;
     }
-
-    // ── Getters ────────────────────────────────────────────────────────────
+    // Getters
 
     public function getNavigationGroup(): string
     {

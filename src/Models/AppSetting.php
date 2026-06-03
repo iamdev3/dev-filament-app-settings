@@ -20,8 +20,7 @@ class AppSetting extends Model
         'is_custom' => 'boolean',
         'is_protected' => 'boolean',
     ];
-
-    // ── Plugin config injected by AppSettingsPlugin::register() ───────────
+    // Plugin config injected by AppSettingsPlugin::register()
 
     protected static string $configOutputPath = '';
 
@@ -36,15 +35,13 @@ class AppSetting extends Model
     {
         static::$syncMailToEnv = $sync;
     }
-
-    // ── Relations ─────────────────────────────────────────────────────────
+    // Relations
 
     public function section()
     {
         return $this->belongsTo(AppSettingSection::class, 'group', 'key');
     }
-
-    // ── Accessors ─────────────────────────────────────────────────────────
+    // Accessors
 
     public static function get(string $key, $default = null)
     {
@@ -67,8 +64,7 @@ class AppSetting extends Model
             ->pluck('title', 'key')
             ->toArray();
     }
-
-    // ── Config generation ─────────────────────────────────────────────────
+    // Config generation
 
     public static function generateConfig(): void
     {
@@ -145,8 +141,7 @@ class AppSetting extends Model
 
         return $value;
     }
-
-    // ── Seeding ───────────────────────────────────────────────────────────
+    // Seeding
 
     public static function seedDefaults(): void
     {
@@ -169,8 +164,7 @@ class AppSetting extends Model
             );
         }
     }
-
-    // ── Translatable value handling ───────────────────────────────────────
+    // Translatable value handling
 
     public function supportsTranslatableValue(): bool
     {

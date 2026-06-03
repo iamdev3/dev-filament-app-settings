@@ -35,8 +35,7 @@ class FormFieldBuilder
         static::$cachedLocales = null;
         static::$cachedLocaleDirections = null;
     }
-
-    // ── Tab builder ───────────────────────────────────────────────────────
+    // Tab builder
 
     public static function buildTabsFromDatabase(): Tabs
     {
@@ -70,8 +69,7 @@ class FormFieldBuilder
             ->vertical(fn () => ! str_contains(strtolower(request()->userAgent() ?? ''), 'mobile'))
             ->contained();
     }
-
-    // ── Field renderer ────────────────────────────────────────────────────
+    // Field renderer
 
     public static function renderField(array $fieldDefinition)
     {
@@ -187,8 +185,7 @@ class FormFieldBuilder
                 ->when($fieldDefinition['columnSpanFull'] ?? false, fn ($f) => $f->columnSpanFull()),
         };
     }
-
-    // ── Translatable field builders ───────────────────────────────────────
+    // Translatable field builders
 
     protected static function makeTranslatableTextInput(array $fieldDefinition): Section
     {
@@ -266,8 +263,7 @@ class FormFieldBuilder
                 fn (Section $s) => $s->columnSpanFull()
             );
     }
-
-    // ── Locale resolution (abstracted — no Language model dependency) ──────
+    // Locale resolution
 
     protected static function getEnabledLocales(): array
     {
@@ -316,8 +312,7 @@ class FormFieldBuilder
 
         return ['dir' => static::$cachedLocaleDirections[$locale] ?? 'ltr'];
     }
-
-    // ── "Add Field" modal schema ──────────────────────────────────────────
+    // Add field modal schema
 
     public static function getAddFieldSchema(): array
     {
@@ -521,8 +516,7 @@ class FormFieldBuilder
                 ->collapsed(),
         ];
     }
-
-    // ── Helpers ───────────────────────────────────────────────────────────
+    // Helpers
 
     protected static function configureTextInput(TextInput $field, array $def, bool $applyDefault = true): TextInput
     {

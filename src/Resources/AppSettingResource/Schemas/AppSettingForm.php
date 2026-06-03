@@ -210,8 +210,7 @@ class AppSettingForm
                 ->visible(fn ($get) => (bool) $get('advanced_meta_mode')),
         ]);
     }
-
-    // ── Data transformers (used by Create/Edit pages) ─────────────────────
+    // Data transformers used by Create/Edit pages
 
     public static function prepareDataForForm(array $data): array
     {
@@ -282,8 +281,7 @@ class AppSettingForm
             'image' => 'Image Upload',
         ];
     }
-
-    // ── Internal helpers ──────────────────────────────────────────────────
+    // Helpers
 
     protected static function prepareStructuredMeta(array $data, mixed $defaultValue, array $existingMeta = []): array
     {
