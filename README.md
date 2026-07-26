@@ -14,6 +14,7 @@ The `main` branch tracks the Filament 5 line. The `filament-4` branch tracks the
 - Filament settings page with dynamic tabs, one tab per section.
 - Configurable setting sections and fields stored in the database.
 - Field types: text, email, password, number, textarea, richtext, color, select, multi-select, toggle, radio, image, multilingual text input, and multilingual textarea.
+- Optional automatic Filament panel appearance management for color, layout, font, brand name, logo, favicon, and dark mode.
 - Hidden Filament resources for managing setting fields and setting sections.
 - Generated runtime config file, defaulting to `config/dev_settings.php`.
 - Optional mail setting sync back to `.env`.
@@ -97,11 +98,19 @@ AppSettingsPlugin::make()
     ->navigationGroup('System')
     ->navigationIcon('heroicon-o-wrench-screwdriver')
     ->configOutputPath(config_path('dev_settings.php'))
+    ->managePanelAppearance()
     ->syncMailToEnv()
     ->localeResolver(fn () => [
         'en' => 'English',
         'gu' => 'Gujarati',
     ]);
+```
+
+Panel appearance management is enabled by default. To keep all Filament panel styling in the host app's panel provider, disable it:
+
+```php
+AppSettingsPlugin::make()
+    ->managePanelAppearance(false);
 ```
 
 Publish the default config only when the host app needs to customize seeded sections or fields:

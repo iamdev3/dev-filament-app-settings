@@ -56,9 +56,12 @@ It also stores runtime configuration:
 - navigation icon
 - generated config output path
 - mail sync flag
+- managed panel appearance flag
 - locale resolver
 
 The plugin instance is bound into the Laravel container so pages, resources, models, and helpers can read that configuration.
+
+When managed panel appearance is enabled, the plugin reads saved settings safely during panel registration and applies explicit values to the Filament panel. The database is the source of truth. If the settings table is unavailable, the plugin falls back to generated config values and then to doing nothing, allowing Filament defaults to remain active.
 
 ## Database Tables
 
@@ -115,6 +118,8 @@ This avoids a numeric foreign key but means section key changes must be handled 
 4. All settings are loaded from `dev_settings`.
 5. Form state is filled with saved values.
 
+Protected default fields also have their metadata synced from package config on page load. Saved setting values are not overwritten.
+
 ### Form Rendering
 
 1. `AppSettings::form()` calls `FormFieldBuilder::buildTabsFromDatabase()`.
@@ -129,6 +134,8 @@ This avoids a numeric foreign key but means section key changes must be handled 
 3. `AppSetting::generateConfig()` rebuilds the runtime config file.
 4. Laravel config cache is cleared.
 5. Optional mail values are synced to `.env`.
+
+Panel appearance changes are applied on the next request after the generated config is rebuilt and the panel boots again.
 
 ### Add Field
 
@@ -174,6 +181,8 @@ Host app code should read runtime values from:
 ```php
 config('dev_settings.group.key');
 ```
+
+For the plugin's own managed panel appearance, database values are preferred over generated config values so the package does not depend on the generated file being present during first install or package discovery.
 
 ## Extension Points
 

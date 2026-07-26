@@ -2,11 +2,13 @@
 
 namespace DevB\FilamentAppSettings\Models;
 
+use DevB\FilamentAppSettings\Models\AppSettingSection;
 use Filament\Notifications\Notification;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
-use DevB\FilamentAppSettings\Models\AppSettingSection;
+use Illuminate\Support\Facades\Schema;
+use Throwable;
 
 class AppSetting extends Model
 {
@@ -48,6 +50,34 @@ class AppSetting extends Model
         $setting = self::where('key', $key)->first();
 
         return $setting ? $setting->getRuntimeValue() : $default;
+    }
+
+    public static function getValueSafely(string $key, mixed $default = null): mixed
+    {
+        try {
+            if (! self::settingsTableExists()) {
+                return self::getGeneratedConfigValue($key, $default);
+            }
+
+            $setting = self::query()->where('key', $key)->first();
+
+            return $setting?->getRuntimeValue() ?? self::getGeneratedConfigValue($key, $default);
+        } catch (Throwable) {
+            return self::getGeneratedConfigValue($key, $default);
+        }
+    }
+
+    public static function getRecordSafely(string $key): ?self
+    {
+        try {
+            if (! self::settingsTableExists()) {
+                return null;
+            }
+
+            return self::query()->where('key', $key)->first();
+        } catch (Throwable) {
+            return null;
+        }
     }
 
     public static function set(string $key, $value, string $group = 'default'): self
@@ -150,18 +180,29 @@ class AppSetting extends Model
         foreach ($defaults as $key => $config) {
             $isTranslatable = self::isTranslatableType($config['type'] ?? 'text');
 
-            self::firstOrCreate(
-                ['key' => $key],
-                [
+            $setting = self::firstOrNew(['key' => $key]);
+
+            $managedAttributes = [
+                'group' => $config['group'] ?? 'default',
+                'type' => $config['type'] ?? 'text',
+                'meta' => $config,
+                'is_translatable' => $isTranslatable,
+                'is_protected' => $config['is_protected'] ?? true,
+                'sort_order' => $config['sort_order'] ?? 0,
+            ];
+
+            if (! $setting->exists) {
+                $setting->fill([
                     'value' => self::prepareValueForStorage($config['default'] ?? null, $isTranslatable),
-                    'group' => $config['group'] ?? 'default',
-                    'type' => $config['type'] ?? 'text',
-                    'meta' => $config,
-                    'is_translatable' => $isTranslatable,
-                    'is_protected' => $config['is_protected'] ?? true,
-                    'sort_order' => $config['sort_order'] ?? 0,
-                ]
-            );
+                    ...$managedAttributes,
+                ]);
+            } elseif ($setting->is_protected) {
+                $setting->fill($managedAttributes);
+            }
+
+            if ($setting->isDirty()) {
+                $setting->save();
+            }
         }
     }
     // Translatable value handling
@@ -226,5 +267,27 @@ class AppSetting extends Model
     public static function isTranslatableType(?string $type): bool
     {
         return in_array($type, ['multilang_text_input', 'multilang_textarea'], true);
+    }
+
+    protected static function settingsTableExists(): bool
+    {
+        return Schema::hasTable((new static)->getTable());
+    }
+
+    protected static function getGeneratedConfigValue(string $key, mixed $default = null): mixed
+    {
+        $groups = config('dev_settings', []);
+
+        if (! is_array($groups)) {
+            return $default;
+        }
+
+        foreach ($groups as $settings) {
+            if (is_array($settings) && array_key_exists($key, $settings)) {
+                return $settings[$key] ?? $default;
+            }
+        }
+
+        return $default;
     }
 }

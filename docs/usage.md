@@ -115,6 +115,33 @@ AppSetting::get('app_name');
 AppSetting::get('app_name', 'Default Name');
 ```
 
+## Managed Filament Panel Appearance
+
+The plugin can apply selected saved settings directly to the Filament panel. This is enabled by default when the plugin is registered.
+
+Managed settings include:
+
+- `general_settings.app_name` for `brandName()`
+- `general_settings.app_logo` for `brandLogo()`
+- `general_settings.app_favicon` for `favicon()`
+- `general_settings.brand_logo_height` for `brandLogoHeight()`
+- `appearance.primary_color` for `colors(['primary' => ...])`
+- `appearance.panel_layout` for `topNavigation()`
+- `appearance.sidebar_desktop_mode` for `sidebarCollapsibleOnDesktop()` or `sidebarFullyCollapsibleOnDesktop()`
+- `appearance.font_family` for `font()`
+- `appearance.dark_mode` for `darkMode()`
+
+Settings with an empty value, or a value of `default`, do not call a Filament panel method. Filament's own default behavior remains in control.
+
+To opt out and keep panel appearance fully manual:
+
+```php
+AppSettingsPlugin::make()
+    ->managePanelAppearance(false);
+```
+
+Image settings store upload paths. The plugin resolves logo and favicon URLs from the image field's configured disk, defaulting to the `public` disk and `settings` directory.
+
 ## Adding Fields From Admin
 
 The App Settings page includes an Add Setting Field action.
