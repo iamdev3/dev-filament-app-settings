@@ -2,7 +2,6 @@
 
 namespace DevB\FilamentAppSettings\Models;
 
-use DevB\FilamentAppSettings\Models\AppSettingSection;
 use Filament\Notifications\Notification;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Artisan;
@@ -274,7 +273,7 @@ class AppSetting extends Model
         return Schema::hasTable((new static)->getTable());
     }
 
-    protected static function getGeneratedConfigValue(string $key, mixed $default = null): mixed
+    public static function getGeneratedConfigValue(string $key, mixed $default = null): mixed
     {
         $groups = config('dev_settings', []);
 

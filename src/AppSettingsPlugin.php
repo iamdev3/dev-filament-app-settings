@@ -52,7 +52,6 @@ class AppSettingsPlugin implements Plugin
             $this->applyManagedPanelSettings($panel);
         }
 
-
         $panel
             ->pages([AppSettings::class])
             ->resources([
@@ -179,7 +178,7 @@ class AppSettingsPlugin implements Plugin
 
     protected function managedSetting(string $key): mixed
     {
-        $value = AppSetting::getValueSafely($key);
+        $value = AppSetting::getGeneratedConfigValue($key);
 
         if (blank($value) || $value === 'default') {
             return null;
@@ -204,8 +203,7 @@ class AppSettingsPlugin implements Plugin
             return $path;
         }
 
-        $record = AppSetting::getRecordSafely($key);
-        $disk = $record?->meta['disk'] ?? 'public';
+        $disk = config("filament-app-settings.default_fields.{$key}.disk", 'public');
 
         try {
             return Storage::disk($disk)->url($path);
